@@ -97,7 +97,7 @@ export interface SolicitudCobranzaCliente {
   creadaEn: string;
 }
 
-export type OrigenVoucher = "WEBHOOK_WHATSAPP" | "CARGA_MANUAL" | "CARGA_TIENDA" | "MIGRACION_LEGACY" | "CONCILIACION_MANUAL" | "PORTAL_CLIENTE";
+export type OrigenVoucher = "WEBHOOK_WHATSAPP" | "CARGA_MANUAL" | "CARGA_TIENDA" | "MIGRACION_LEGACY" | "CONCILIACION_MANUAL" | "PORTAL_CLIENTE" | "CUENTA_RECAUDADORA";
 export type EstadoVoucher = "PENDIENTE_VERIFICACION" | "EN_ESPERA_CONDONACION" | "VERIFICADO" | "RECHAZADO";
 
 export interface VoucherPago {
