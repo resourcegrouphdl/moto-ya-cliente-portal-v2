@@ -41,6 +41,10 @@ export default function ActivarPage() {
     },
     () => "pidiendoCorreo",
   );
+  const navegadorInterno = useValorClienteSolo(
+    () => /FBAN|FBAV|Instagram|WhatsApp|GSA\/|; wv\)/i.test(navigator.userAgent),
+    () => false,
+  );
   const [estadoManual, setEstadoManual] = useState<Estado | null>(null);
   const estado = estadoManual ?? estadoDetectado;
 
@@ -96,6 +100,12 @@ export default function ActivarPage() {
     <main className="flex flex-1 items-center justify-center px-4">
       <div className="w-full max-w-sm rounded-2xl border border-ink-800 bg-ink-900/60 p-8 shadow-xl">
         <h1 className="text-xl font-semibold text-ink-50">Mi Motoya</h1>
+
+        {navegadorInterno && (
+          <p className="mt-4 rounded-lg border border-ink-700 bg-ink-950 p-3 text-xs text-ink-300">
+            Parece que abriste el enlace desde otra app. Si no avanza, ábrelo en Chrome o Safari.
+          </p>
+        )}
 
         {estado === "completando" && <p className="mt-6 text-sm text-ink-400">Completando tu ingreso…</p>}
 

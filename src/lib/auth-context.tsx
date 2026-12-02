@@ -49,7 +49,19 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null | undefined>(undefined);
 
-  useEffect(() => onAuthStateChanged(auth, setUser), []);
+  useEffect(() => {
+    // Si Firebase nunca responde (navegador interno de Gmail/WhatsApp, almacenamiento bloqueado), no dejar
+    // la pantalla en blanco para siempre: tras 4 s se asume «sin sesión» y se muestra el login.
+    const espera = window.setTimeout(() => setUser((actual) => (actual === undefined ? null : actual)), 4000);
+    const cancelar = onAuthStateChanged(auth, (u) => {
+      window.clearTimeout(espera);
+      setUser(u);
+    });
+    return () => {
+      window.clearTimeout(espera);
+      cancelar();
+    };
+  }, []);
 
   const value = useMemo<AuthContextValue>(
     () => ({

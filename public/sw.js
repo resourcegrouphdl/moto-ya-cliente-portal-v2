@@ -9,7 +9,7 @@
 // forma incremental lo que el propio navegador ya pidió, en vez de mantener una lista de archivos a
 // mano que se desincroniza en cada build.
 
-const CACHE_NAME = "portal-cliente-shell-v1";
+const CACHE_NAME = "portal-cliente-shell-v2";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
@@ -27,6 +27,8 @@ self.addEventListener("activate", (event) => {
 /** Nunca cachear: cualquier método que no sea GET, y cualquier request que no sea del propio origen del app shell (el gateway de motoya-api y Firebase Auth/Firestore viven en otros orígenes). */
 function esCacheableAppShell(request) {
   if (request.method !== "GET") return false;
+  // El HTML (navegaciones) siempre de la red: uno viejo apunta a chunks que ya no existen y deja la pantalla en blanco.
+  if (request.mode === "navigate" || (request.headers.get("accept") || "").includes("text/html")) return false;
   const url = new URL(request.url);
   return url.origin === self.location.origin;
 }
