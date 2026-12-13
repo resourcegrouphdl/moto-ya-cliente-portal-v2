@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { apiGet } from "@/lib/api";
-import { formatSoles } from "@/lib/format";
+import { etiquetaDeEstado, formatSoles } from "@/lib/format";
 import type { CreditoDetalle, CuotaCliente, VoucherPago } from "@/lib/types";
 import { CreditoTabs } from "@/components/CreditoTabs";
 import { CronogramaCuotas } from "@/components/CronogramaCuotas";
@@ -76,7 +76,7 @@ function MiCreditoContenido() {
 
       <div>
         <h1 className="text-lg font-semibold text-ink-50">{detalle.numeroContrato}</h1>
-        <p className="mt-1 text-sm text-ink-400">{detalle.estadoCredito ?? detalle.estadoFormalizacion}</p>
+        <p className="mt-1 text-sm text-ink-400">{etiquetaDeEstado(detalle.estadoCredito ?? detalle.estadoFormalizacion ?? "")}</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
