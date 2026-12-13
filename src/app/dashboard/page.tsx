@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { apiGet, ApiError } from "@/lib/api";
 import { creditosConContrato } from "@/lib/creditos";
-import { formatSoles } from "@/lib/format";
+import { etiquetaDeEstado, formatSoles } from "@/lib/format";
 import type { CreditoResumen } from "@/lib/types";
 
 export default function DashboardPage() {
@@ -59,7 +59,7 @@ export default function DashboardPage() {
                 <p className="mt-2 text-xs text-ink-400">
                   {credito.precioVehiculo !== null ? `S/ ${formatSoles(credito.precioVehiculo)}` : "—"}
                 </p>
-                <p className="mt-1 text-xs text-ink-500">{credito.estadoCredito ?? credito.estadoFormalizacion ?? "—"}</p>
+                <p className="mt-1 text-xs text-ink-500">{etiquetaDeEstado(credito.estadoCredito ?? credito.estadoFormalizacion ?? "—")}</p>
               </Link>
             ))}
           </div>
@@ -74,7 +74,7 @@ export default function DashboardPage() {
             {avalados.map((credito) => (
               <div key={credito.solicitudId} className="rounded-2xl border border-ink-800 bg-ink-900/20 p-5">
                 <h3 className="text-sm font-medium text-ink-100">{credito.numeroContrato ?? credito.codigoSolicitud}</h3>
-                <p className="mt-1 text-xs text-ink-500">{credito.estadoCredito ?? credito.estadoFormalizacion ?? credito.estadoSolicitud}</p>
+                <p className="mt-1 text-xs text-ink-500">{etiquetaDeEstado(credito.estadoCredito ?? credito.estadoFormalizacion ?? credito.estadoSolicitud)}</p>
               </div>
             ))}
           </div>
